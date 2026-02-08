@@ -11,12 +11,12 @@ export default function Hero() {
       }}
     >
       <div
-        className={`max-w-[1150px] mx-auto px-6 flex flex-col items-center text-center ${inter.className}`}
+        className={`max-w-[1150px] mx-auto px-4 md:px-6 flex flex-col items-center text-center ${inter.className}`}
       >
 
         <a
           href="#cta"
-          className="px-12 py-3 rounded-md text-[18px] font-bold tracking-wide border border-white/10 shadow-[0_4px_10px_rgba(0,0,0,0.25)]"
+          className="px-8 md:px-10 py-3 rounded-md text-[14px] md:text-[16px] font-bold tracking-wide border border-white/10 shadow-[0_4px_10px_rgba(0,0,0,0.25)]"
           style={{
             background: "linear-gradient(180deg, #577E62 0%, #2C4138 100%)",
             boxShadow:
@@ -26,23 +26,23 @@ export default function Hero() {
           COMPRE 1 E LEVE 8, COM 84% DE DESCONTO.
         </a>
 
-        <h1 className="mt-8 text-[52px] md:text-[70px] font-black leading-[1.05] drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)] max-w-[1050px]">
+        <h1 className="mt-8 text-[32px] md:text-[54px] font-black leading-[1.15] drop-shadow-[0_4px_10px_rgba(0,0,0,0.35)] max-w-[1050px] break-words">
           A imersão para dominar o Italiano de uma vez por todas
         </h1>
 
-        <p className="mt-7 text-[24px] md:text-[26px] text-gray-200 leading-relaxed max-w-[1050px] font-bold">
+        <p className="mt-7 text-[17px] md:text-[20px] text-gray-200 leading-relaxed max-w-[1050px] font-bold break-words">
           Turbine seu italiano de uma forma leve, direta e atualizada, focado no que realmente importa:
           <strong> falar, entender e ser aprovado no Teste B1</strong> – o certificado oficial que abre portas na Itália.
         </p>
 
-        <p className="mt-5 text-[22px] md:text-[24px] text-gray-300 leading-relaxed max-w-[1050px] font-bold">
+        <p className="mt-5 text-[16px] md:text-[18px] text-gray-300 leading-relaxed max-w-[1050px] font-bold break-words">
           Adquira agora o <strong>Combo Imersão Prática de Italiano</strong> e faça parte da escola online que transforma
           qualquer iniciante em alguém capaz de se comunicar com confiança.
         </p>
 
         <a
           href="#cta"
-          className="mt-10 px-20 py-6 rounded-md text-[26px] font-bold tracking-wide shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.04]"
+          className="mt-10 px-10 md:px-16 py-4 md:py-5 rounded-md text-[18px] md:text-[22px] font-bold tracking-wide shadow-[0_6px_18px_rgba(0,0,0,0.35)] transition-transform hover:scale-[1.04]"
           style={{
             background: "#B91C1C"
           }}

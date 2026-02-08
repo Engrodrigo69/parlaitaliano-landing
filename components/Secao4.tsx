@@ -21,15 +21,23 @@ export default function Secao4() {
   const faixaRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(0);
 
-  // valores responsivos
+  // largura responsiva REAL
   const larguraCard =
     typeof window !== "undefined"
-      ? window.innerWidth < 480
-        ? 220
+      ? window.innerWidth < 380
+        ? 160
+        : window.innerWidth < 480
+        ? 190
         : window.innerWidth < 768
-        ? 260
+        ? 230
         : 300
       : 300;
+
+  // 🔥 AQUI ESTÁ A CORREÇÃO
+  const alturaCard =
+    typeof window !== "undefined" && window.innerWidth < 768
+      ? larguraCard * 1.6 // mobile mais alto → nunca corta
+      : larguraCard * 1.25; // desktop igual ao original
 
   const gap = 16;
   const passo = larguraCard + gap;
@@ -62,9 +70,7 @@ export default function Secao4() {
   useEffect(() => {
     const tempo = Math.floor(Math.random() * (2300 - 1500) + 1500);
 
-    const timer = setTimeout(() => {
-      mover(1);
-    }, tempo);
+    const timer = setTimeout(() => mover(1), tempo);
 
     return () => clearTimeout(timer);
   }, [pos, passo]);
@@ -90,7 +96,7 @@ export default function Secao4() {
             <ChevronLeft size={28} />
           </button>
 
-          {/* VIEWPORT RESPONSIVA */}
+          {/* VIEWPORT */}
           <div className="overflow-hidden w-full max-w-[930px]">
             <div
               ref={faixaRef}
@@ -103,18 +109,22 @@ export default function Secao4() {
               {lista.map((src, i) => (
                 <div
                   key={i}
-                  className={`rounded-2xl overflow-hidden shadow-xl bg-[#E0102F] flex-shrink-0`}
+                  className="rounded-2xl overflow-hidden shadow-xl bg-[#E0102F] flex-shrink-0 max-w-full"
                   style={{
                     width: `${larguraCard}px`,
-                    height: `${larguraCard * 1.4}px`,
+                    height: `${alturaCard}px`,
                   }}
                 >
                   <Image
                     src={src}
                     alt={`Card ${i}`}
                     width={larguraCard}
-                    height={larguraCard * 1.4}
-                    className="w-full h-full object-cover"
+                    height={alturaCard}
+                    className="
+                      w-full h-full
+                      object-contain
+                      bg-black
+                    "
                   />
                 </div>
               ))}
